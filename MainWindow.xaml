@@ -1,0 +1,78 @@
+﻿<Window x:Class="WpfPaint.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfPaint"
+        mc:Ignorable="d"
+        Title="WPF Paint" Height="650" Width="1200" WindowStartupLocation="CenterScreen">
+    <Window.InputBindings>
+        <KeyBinding Key="Z" Modifiers="Ctrl" Command="{Binding UndoCommand}" />
+        <KeyBinding Key="Y" Modifiers="Ctrl" Command="{Binding RedoCommand}"/>
+    </Window.InputBindings>
+        <DockPanel>
+        <ToolBar DockPanel.Dock="Top" Height="60">
+            <Label Content="Режим:" VerticalAlignment="Center"></Label>
+            <RadioButton x:Name="rbDraw" Content="Рисовать" Margin="4,0" IsChecked="True" Checked="OnModeChanged" Tag="Ink"/>
+            <RadioButton x:Name="rbErase" Content="Стереть" Margin="4,0" Checked="OnModeChanged" Tag="EraseByPoint"/>
+            <RadioButton x:Name="rbSelect" Content="Выделить" Margin="4,0"  Checked="OnModeChanged" Tag="Select"/>
+            <Separator/>
+
+            <CheckBox x:Name="chkHighLighter" Content="Маркер" VerticalAlignment="Center" Margin="4,0" Checked="OnHighlighterChanged" Unchecked="OnHighlighterChanged"></CheckBox>
+            <Separator/>
+            
+            <Label Content="Цвет:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmdColor" Width="100" SelectionChanged="OnColorChanged">
+                <ComboBoxItem Tag="Black" IsSelected="True">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="16" Height="16" Fill="Black" Margin="0,0,6,0"></Rectangle>
+                        <TextBlock Text="Черный"></TextBlock>
+                    </StackPanel>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Red">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="16" Height="16" Fill="Red" Margin="0,0,6,0"></Rectangle>
+                        <TextBlock Text="Красный"></TextBlock>
+                    </StackPanel>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Blue">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="16" Height="16" Fill="Blue" Margin="0,0,6,0"></Rectangle>
+                        <TextBlock Text="Синий"></TextBlock>
+                    </StackPanel>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Green">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="16" Height="16" Fill="Green" Margin="0,0,6,0"></Rectangle>
+                        <TextBlock Text="Зеленый"></TextBlock>
+                    </StackPanel>
+                </ComboBoxItem>
+                <ComboBoxItem Tag="Yellow">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="16" Height="16" Fill="Yellow" Margin="0,0,6,0"></Rectangle>
+                        <TextBlock Text="Желтый"></TextBlock>
+                    </StackPanel>
+                </ComboBoxItem>
+            </ComboBox>
+            <Separator/>
+            <Rectangle x:Name="rectColorPreview" Width ="16" Height="16" Fill="DarkRed" Margin=" 6,0,6,0"/>
+            <Border BorderBrush="Black" Height="25">
+                <Button  Margin=" 0,0,6,0" Content="Больше цветов..." Background="#D8E2E3" Click="OnPickColor"></Button>
+            </Border>
+            <Separator/>
+            <Label Content="Толщина:" VerticalAlignment="Center"></Label>
+            <Slider x:Name="sldThickness" Minimum="1" Maximum="40" Value="5" Width="120" VerticalAlignment="Center" ValueChanged="OnThicknessChanged"/>
+            <Label x:Name="lblThickness" Content="5" Width="30" VerticalAlignment="Center"/>
+            <Separator/>
+            <Button Content="Очистить" Margin="4,0" Click="OnClear" Padding="8,4"/>
+            <Button Content="Отменить" Margin="4,0" Click="OnUndo" Padding="8,4"/>
+            <Button Content="Сохранить PNG" Margin="4,0" Click="OnSave" Padding="8,4"/>
+            <Button Content="Открыть" Margin="4,0" Click="OnOpenImage" Padding="8,4"/>
+        </ToolBar>
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="8">
+            <InkCanvas x:Name="inkCanvas" Background="WhiteSmoke">
+                <Image x:Name="bgImage" Stretch="Uniform" InkCanvas.Left="0" InkCanvas.Top="0"/>
+            </InkCanvas>
+        </Border>
+    </DockPanel>
+</Window>
